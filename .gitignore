@@ -1,2 +1,6 @@
-/target/
-/test-output/
+target/
+.settings/
+.classpath
+.project
+*.class
+test-output/
