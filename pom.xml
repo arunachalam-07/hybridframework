@@ -29,7 +29,7 @@
 		<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
-			<version>7.0.0</version>
+			<version>5.5.0</version>
 		</dependency>
 
 		<!-- Source: https://mvnrepository.com/artifact/org.assertj/assertj-core -->
@@ -69,6 +69,21 @@
 			<artifactId>lombok</artifactId>
 			<version>1.18.48</version>
 			<scope>provided</scope>
+		</dependency>
+
+		<!-- Source:
+		https://mvnrepository.com/artifact/com.github.javafaker/javafaker -->
+		<dependency>
+			<groupId>com.github.javafaker</groupId>
+			<artifactId>javafaker</artifactId>
+			<version>1.0.2</version>
+		</dependency>
+		<!-- Source:
+		https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+		<dependency>
+			<groupId>com.aventstack</groupId>
+			<artifactId>extentreports</artifactId>
+			<version>5.1.2</version>
 		</dependency>
 
 	</dependencies>

@@ -24,9 +24,9 @@ public class CreateUserAccount {
 	private String address1;
 	private String address2;
 	private String country;
-	private int zipcode;
+	private String zipcode;
 	private String state;
 	private String city;
-	private int mobileNumber;
+	private String mobileNumber;
 
 }

@@ -19,12 +19,12 @@ public final class ConfigPropertyReader {
 	private static HashMap<String, Object> propertiesMap = new HashMap<String, Object>();
 
 	static {
-		System.out.println("inside static block");
+//		System.out.println("inside static block");
 		String path = FrameworkConstants.getInstance().getPropertyFilePath();
-		System.out.println(path);
+//		System.out.println(path);
 		try (FileInputStream inputStream = new FileInputStream(path)) {
 			property.load(inputStream);
-			System.out.println("property "+property);
+//			System.out.println("property "+property);
 		} catch (FileNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

@@ -9,7 +9,7 @@ import utils.ConfigPropertyReader;
 public class BaseAPI {
 	
 	
-	public static RequestSpecification requestBuilder(Enum key)
+	public static RequestSpecification requestBuilder(Enums key)
 	{
 		return given().baseUri(ConfigPropertyReader.getValue(key).toString()).log().all();
 	}

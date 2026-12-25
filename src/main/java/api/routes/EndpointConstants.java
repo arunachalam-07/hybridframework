@@ -2,16 +2,17 @@ package api.routes;
 
 import lombok.Getter;
 
+@Getter
 public class EndpointConstants {
 	
 	private EndpointConstants() {}
 	
-	private final @Getter String CREATE_ACCOUNT="/api/createAccount";
-	private final @Getter String GET_USER_BY_EMAIL="/api/getUserDetailByEmail";
-	private final @Getter String UPDATE_ACCOUNT="/api/updateAccount";
-	private final @Getter String DELETE_ACCOUNT="/api/deleteAccount";
-	private final @Getter String VERIFY_LOGIN="/api/verifyLogin";
-	private final @Getter String SEARCH_PRODUCT="/api/searchProduct";
+	public static final String CREATE_ACCOUNT="/api/createAccount";
+	public static final String GET_USER_BY_EMAIL="/api/getUserDetailByEmail";
+	public static final String UPDATE_ACCOUNT="/api/updateAccount";
+	public static final String DELETE_ACCOUNT="/api/deleteAccount";
+	public static final String VERIFY_LOGIN="/api/verifyLogin";
+	public static final String SEARCH_PRODUCT="/api/searchProduct";
 	
 
 }
