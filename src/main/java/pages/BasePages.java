@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -46,7 +47,7 @@ public class BasePages {
 
 	protected static void jsScroll(By locator) {
 		WebElement element = waitForVisible(locator);
-		((JavascriptExecutor) DriverFactory.getDriver()).executeScript("arguments[0].scrollIntoView(true)", locator);
+		((JavascriptExecutor) DriverFactory.getDriver()).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'center'})", element);
 
 	}
 
@@ -64,6 +65,22 @@ public class BasePages {
 		WebElement textElement = waitForVisible(locator);
 		return textElement.getText();
 	}
-
+	
+	protected static void hoverElement(By locator)
+	{
+		Actions action= new Actions(getDriver());
+		WebElement element=waitForVisible(locator);
+		action.moveToElement(element).build().perform();
+	}
+	protected static void actionClick(By locator)
+	{
+		Actions action= new Actions(getDriver());
+		WebElement element=waitForVisible(locator);
+		action.moveToElement(element).build().perform();
+		click(locator);
+	}
+	
+	
+	
 
 }
