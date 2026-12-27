@@ -4,4 +4,4 @@ target/
 .project
 *.class
 test-output/
-.index.html
+*.html
