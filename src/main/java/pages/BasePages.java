@@ -1,6 +1,8 @@
 package pages;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -80,7 +82,51 @@ public class BasePages {
 		click(locator);
 	}
 	
+	protected static List<Object> fetchValuesfromTable(By locator)
+	{
+		List<WebElement> elementList= getWait().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+		List<Object> elementTextList=new ArrayList<Object>();
+		for(WebElement element:elementList)
+		{
+			elementTextList.add((Object)element.getText());
+		}
+		
+		return elementTextList;
+	}
 	
+	protected static float calculateTotalAmount(By locator)
+	{
+		List<Object> elementList=fetchValuesfromTable( locator);
+		float sum=0.0f;
+		for(Object element:elementList)
+		{
+			float tempValue=extractAmount(element.toString(), '.');
+			System.out.println(tempValue);
+			try {
+				sum+=tempValue;
+			}
+			catch (Exception e) {
+				// TODO: handle exception
+				System.out.println("value is not an Integer or Double");
+			}
+			
+		}
+		return sum;
+	}
 	
+	protected static float extractAmount(String str,char ch)
+	{
+		try
+		{
+		str=str.substring(str.indexOf(ch)+1).trim();
+		return Float.valueOf(str);
+		}
+		catch (Exception e) {
+			// TODO: handle exception
+			System.out.println("unable to convert into float"+e);
+		}
+		
+		return 0.0f;
+	}
 
 }

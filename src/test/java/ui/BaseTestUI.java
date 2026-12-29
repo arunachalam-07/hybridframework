@@ -1,8 +1,7 @@
 package ui;
 
-import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
 
 import base.DriverFactory;
 import enums.Enums;
@@ -17,9 +16,9 @@ public class BaseTestUI {
 	  DriverFactory.getDriver().get(ConfigPropertyReader.getValue(Enums.BASE_URI).toString());
   }
 
-//  @AfterClass(alwaysRun=true)
-//  public void afterMethod() {
-//		DriverFactory.removeDriver();
-//  }
+  @AfterClass(alwaysRun=true)
+  public void afterMethod() {
+		DriverFactory.removeDriver();
+  }
 
 }

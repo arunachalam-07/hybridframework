@@ -3,19 +3,19 @@
 <listeners>
     <listener class-name="testlisteners.TestListeners"/>
 </listeners>
- <test name="API Tests" parllel="none">
+ <test name="API Tests" parllel="tests">
     <classes>
       <class name="api.APITests"/>
     </classes>
   </test> 
 
-  <test name="UI Tests" parallel="methods" therad-count="2">
+  <test name="UI Tests" parallel="tests" thread-count="2">
     <classes>
-      <class name="ui.LoginTests"/>
+      <class name="ui.E2EOrderPlacement"/>
     </classes>
   </test> 
   
-  <test name="Hybrid Tests" parallel="methods" therad-count="2">
+  <test name="Hybrid Tests" parallel="tests" thread-count="2">
     <classes>
       <class name="hybrid.HybridLoginTests"/>
     </classes>

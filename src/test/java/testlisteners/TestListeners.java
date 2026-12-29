@@ -29,6 +29,10 @@ public class TestListeners implements ITestListener,ISuiteListener {
 		// TODO Auto-generated method stub
 		ITestListener.super.onTestSuccess(result);
 		ExtentReportsManager.getTest().pass("Test Passed");
+		if(DriverFactory.getDriver()!=null)
+		{
+		ExtentReportsManager.getTest().addScreenCaptureFromBase64String(DriverFactory.takeScreenshotBase64(),result.getMethod().getMethodName());
+		}
 		ExtentReportsManager.removeTest();
 		 
 	}
